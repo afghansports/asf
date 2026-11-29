@@ -21,6 +21,9 @@ const SUBJECTS = [
   { code: "other", label: "Other" },
 ];
 
+/* Contact form boxes: same white as the Subject box, also in dark mode. */
+const FIELD = "bg-white dark:bg-white text-[#1A1D21]";
+
 export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -72,11 +75,11 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="c_name">Full name</Label>
-          <Input id="c_name" required value={name} onChange={(e) => setName(e.target.value)} disabled={pending} />
+          <Input id="c_name" className={FIELD} required value={name} onChange={(e) => setName(e.target.value)} disabled={pending} />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="c_email">Email</Label>
-          <Input id="c_email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} disabled={pending} />
+          <Input id="c_email" type="email" className={FIELD} required value={email} onChange={(e) => setEmail(e.target.value)} disabled={pending} />
         </div>
       </div>
 
@@ -93,7 +96,7 @@ export function ContactForm() {
             value={phone}
             onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
             placeholder="555 123 4567"
-            className="flex-1"
+            className={`flex-1 ${FIELD}`}
             disabled={pending}
           />
         </div>
@@ -107,7 +110,7 @@ export function ContactForm() {
           required
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="h-10 w-full rounded-md border border-asf-border bg-white px-3 text-sm"
+          className="h-10 w-full rounded-md border border-asf-border bg-white px-3 text-sm text-[#1A1D21]"
         >
           <option value="">Select subject</option>
           {SUBJECTS.map((s) => (
@@ -125,7 +128,7 @@ export function ContactForm() {
         </div>
         <Textarea
           id="c_message"
-          className="bg-white"
+          className={FIELD}
           rows={6}
           required
           minLength={20}
