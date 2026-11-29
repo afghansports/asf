@@ -125,6 +125,7 @@ export function ContactForm() {
         </div>
         <Textarea
           id="c_message"
+          className="bg-white"
           rows={6}
           required
           minLength={20}
