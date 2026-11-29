@@ -72,7 +72,13 @@
   --motion-slow: 300ms;
   --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);  /* ease-out-quint */
 
-  /* Font families (next/font injects --font-playfair, --font-barlow, --font-dm-sans) */
+  /* Font families (bundled via @fontsource, imported in app/layout.tsx) */
+  --font-playfair: "Playfair Display";
+  --font-barlow: "Barlow Condensed";
+  --font-dm-sans: "DM Sans";
+  --font-vazir: "Vazirmatn";
+  --font-amiri: "Amiri";
+  --font-markazi: "Markazi Text";
   --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-condensed: var(--font-barlow), "Helvetica Neue", Arial, sans-serif;
   --font-body: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
